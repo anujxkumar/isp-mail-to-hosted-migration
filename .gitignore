@@ -1,0 +1,6 @@
+*.log
+*.pst
+*.mbox
+exports/
+*-results.csv
+.DS_Store
