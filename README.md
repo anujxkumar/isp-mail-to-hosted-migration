@@ -3,6 +3,18 @@
 > **Use this when:** a small office (≤ 10–15 users) still uses mailboxes on an **ISP-owned domain** (or legacy POP/IMAP hosting) and is moving to **its own domain** on a hosted business mail service (Microsoft 365, Google Workspace, Zoho, etc.).
 > **Platforms:** POP3/IMAP source, any hosted provider with an IMAP import tool, public DNS, Windows PowerShell 5.1+ · **Effort:** 4–8 h hands-on, spread over 1–2 weeks · **Risk:** Low–Medium
 
+## Contents
+- [Repository contents](#repository-contents)
+- [1. Overview & scope](#1-overview--scope)
+- [2. Review / discovery](#2-review--discovery)
+- [3. Planning](#3-planning)
+- [4. Deployment / configuration](#4-deployment--configuration)
+- [5. Validation & testing](#5-validation--testing)
+- [6. Rollback](#6-rollback)
+- [7. Findings & exceptions](#7-findings--exceptions)
+- [8. Lessons learned](#8-lessons-learned)
+- [References](#references)
+
 ## Repository contents
 | Path | What it is |
 |---|---|
@@ -129,12 +141,26 @@ Website, letterhead, business cards, online listings, bank and supplier accounts
 4. External logins tied to the old address (banks, suppliers, portals) are most of the work for users. List them during discovery.
 5. Keep forwarding long enough (60–90 days) and finish with an auto-reply, not a sudden closure.
 
+
 ---
 
-## 9. Handover
-- Completed [`templates/per-user-checklist.csv`](templates/per-user-checklist.csv) (mailbox ✓, import ✓, devices ✓, forwarding ✓, logins updated ✓).
-- DNS records before and after (`dns-before.csv`, `dns-after.csv` from `Test-MailDns.ps1`) and the change record.
-- Date the ISP forwarding ends, and who will close the ISP accounts.
-- DMARC follow-up date to move from `p=none` to `p=quarantine`.
+## References
+**Microsoft 365 / Exchange Online**
+- [Migrate other types of IMAP mailboxes to Microsoft 365](https://learn.microsoft.com/exchange/mailbox-migration/migrating-imap-mailboxes/migrate-other-types-of-imap-mailboxes)
+- [Add a domain to Microsoft 365](https://learn.microsoft.com/microsoft-365/admin/setup/add-domain)
+- [Set up SPF to identify valid email sources](https://learn.microsoft.com/defender-office-365/email-authentication-spf-configure)
+- [Set up DKIM to sign mail from your domain](https://learn.microsoft.com/defender-office-365/email-authentication-dkim-configure)
+- [Set up DMARC to validate the From address](https://learn.microsoft.com/defender-office-365/email-authentication-dmarc-configure)
+- [Import PST files to Microsoft 365 (overview)](https://learn.microsoft.com/purview/pst-import-overview)
+- [Shared mailboxes in Exchange Online](https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes)
+
+**Google Workspace (if that is the target)**
+- [Import email with the data import tool](https://knowledge.workspace.google.com/admin/migrate/import-email-with-the-data-import-tool)
+- [Set up MX records for Google Workspace](https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace)
+
+**DNS tooling and standards**
+- [Resolve-DnsName (Windows PowerShell)](https://learn.microsoft.com/powershell/module/dnsclient/resolve-dnsname)
+- [RFC 7208: Sender Policy Framework (SPF)](https://datatracker.ietf.org/doc/html/rfc7208)
+- [RFC 7489: DMARC](https://datatracker.ietf.org/doc/html/rfc7489)
 
 > Sanitized from real projects: domains, hostnames and names are placeholders (`contoso.com`, `isp-mail.example`). The scripts have not been run against every provider; test them in your environment first.
