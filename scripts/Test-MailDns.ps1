@@ -5,7 +5,7 @@
 .DESCRIPTION
     Read-only. Uses Resolve-DnsName (Windows) against a public resolver so results are not
     affected by internal split-DNS. Use it during discovery ("who hosts DNS, what MX exists?"),
-    right after the cutover, and as handover evidence (-ExportCsv).
+    right after the cutover, and as close-out evidence (-ExportCsv).
 
 .PARAMETER Domain
     The domain to check, e.g. contoso.com.
