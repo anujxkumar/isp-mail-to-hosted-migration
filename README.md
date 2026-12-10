@@ -2,6 +2,18 @@
 
 > **Use this when:** a small office (≤ 10–15 users) still uses mailboxes on an **ISP-owned domain** (or legacy POP/IMAP hosting) and is moving to **its own domain** on a hosted business mail service (Microsoft 365, Google Workspace, Zoho, etc.).
 > **Platforms:** POP3/IMAP source, any hosted provider with an IMAP import tool, public DNS, Windows PowerShell 5.1+ · **Effort:** 4–8 h hands-on, spread over 1–2 weeks · **Risk:** Low–Medium
+>
+> **Try it:** [Interactive simulation: Challenge: mail and DNS troubleshooting](https://anujxkumar.github.io/challenge-mail.html), practise the console steps in a safe, modelled environment.
+
+**At a glance**
+
+```mermaid
+flowchart LR
+  A["ISP mailboxes<br/>POP or IMAP"] -- "IMAP copy" --> B["Hosted mailboxes<br/>own domain"]
+  C["DNS: MX, SPF,<br/>DKIM, DMARC"] --> B
+  B --> D["Outlook and phones<br/>reconnected"]
+  A -. "forward during<br/>transition" .-> B
+```
 
 ## Contents
 - [Repository contents](#repository-contents)
