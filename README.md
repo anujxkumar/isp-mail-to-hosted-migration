@@ -5,6 +5,13 @@
 >
 > **Try it:** [Interactive simulation: Challenge: mail and DNS troubleshooting](https://anujxkumar.github.io/challenge-mail.html), practise the console steps in a safe, modelled environment.
 
+> [!NOTE]
+> **In plain words:** Many small offices still use email addresses from their internet provider (like name@isp-mail.example). This guide moves them to their own domain on a proper business mail service, copies the old mail across, and forwards the old addresses so nothing gets lost.
+>
+> **Who it helps:** Small offices of up to about 10–15 people.  
+> **What you end up with:** Professional email on your own domain, old mail copied over, and the old addresses forwarding.  
+> **Real-world size:** 4–8 hours of hands-on work over 1–2 weeks.
+
 **At a glance**
 
 ```mermaid
