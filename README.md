@@ -22,6 +22,12 @@ flowchart LR
   A -. "forward during<br/>transition" .-> B
 ```
 
+## See it in action
+
+[![Troubleshooting challenge: email stopped after a DNS change](https://anujxkumar.github.io/assets/shot-mail-challenge.jpg)](https://anujxkumar.github.io/challenge-mail.html)
+
+*Troubleshooting challenge: email stopped after a DNS change. The simulation uses a fictional company (Contoso) and runs in your browser. [Try it yourself](https://anujxkumar.github.io/challenge-mail.html) (free, no sign-up).*
+
 ## Contents
 - [Repository contents](#repository-contents)
 - [1. Overview & scope](#1-overview--scope)
@@ -162,6 +168,15 @@ Website, letterhead, business cards, online listings, bank and supplier accounts
 
 
 ---
+
+## Symptoms and error messages this guide helps with
+
+If you searched for one of these, you're in the right place:
+
+- **Emails bounce after changing the MX record**: Wrong or mistyped MX, or the new service doesn't accept the domain yet.
+- **Emails go to spam after moving email provider**: SPF, DKIM and DMARC records missing or wrong.
+- **Migrate POP or IMAP mailboxes from an ISP to a hosted mail platform**: IMAP migration steps.
+- **How long does an MX record change take?**: DNS TTL and cutover timing.
 
 ## References
 **Microsoft 365 / Exchange Online**
